@@ -18,3 +18,24 @@ Run the below commands - only use "sudo" on Mac/ Linux.
 sudo npm uninstall -g angular-cli @angular/cli
 npm cache clean --force
 sudo npm install -g @angular/cli
+
+
+1. Installing Bootstrap from NPM
+------------------------
+we need to install Bootstrap. Change the directory to the project we created (cd angular-bootstrap-example) and execute the following command:
+
+For Bootstrap 3:
+-----------------------
+
+npm install bootstrap@3.3.7
+
+For Bootstrap 4:
+-------------------------------
+npm install bootstrap
+
+2. Next: Configure angular.json:
+
+"styles": [
+  "node_modules/bootstrap/dist/css/bootstrap.min.css",
+  "styles.scss"
+]
