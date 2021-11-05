@@ -15,5 +15,5 @@
 
 ## angular cli get help 
 ### ng --help
-### ng <command> --help
+### ng `<command>` --help
 
