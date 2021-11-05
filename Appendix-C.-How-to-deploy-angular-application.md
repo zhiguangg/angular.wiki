@@ -1,7 +1,7 @@
 ## Build
 ### ng build .minify/uglify, tree shaking
 output
-`
+```
  Generating browser application bundles (phase: sealing)...
 ✔ Browser application bundle generation complete.
 ✔ Copying assets complete.
@@ -16,6 +16,6 @@ runtime.75d2e9b56e62f52e375d.js   | runtime       | 1013 bytes
                                   | Initial Total |  491.17 kB
 
 Build at: 2021-11-05T16:04:35.722Z - Hash: fb01d8fc386d30170e92 - Time: 29835ms
-`
+```
 
 ### 
