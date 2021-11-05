@@ -12,3 +12,8 @@
 
 ### 7. Services (ng g s `<name>`)
 
+
+## angular cli get help 
+### ng --help
+### ng <command> --help
+
