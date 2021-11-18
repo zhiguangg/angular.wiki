@@ -1,14 +1,79 @@
-<label class="btn btn-light" for="btnradio0">Percentile</label> 
-<div class="btn-group" role="group" aria-label="Basic radio toggle button group">
-    <input type="radio" class="btn-check" name="btnradio" id="btnradio1" autocomplete="off">
-    <label class="btn btn-outline-primary" for="btnradio1">&#8211;&nbsp;&#8211;&nbsp;&#8211;&nbsp;&#8211;5th</label>
-  
-    <input type="radio" class="btn-check" name="btnradio" id="btnradio2" autocomplete="off">
-    <label class="btn btn-outline-primary" for="btnradio2">&#8211;&#8211;&#8211;&#8211;&nbsp;50th</label>
-  
-    <input type="radio" class="btn-check" name="btnradio" id="btnradio3" autocomplete="off">
-    <label class="btn btn-outline-primary" for="btnradio3">&middot;&middot;&middot;&middot;&middot;&middot;&nbsp;95th</label>
+gridOptionsSearch: GridOptions = {
+  onGridReady: params => {
+    this.gridOptionsSearch.api.sizeColumnsToFit();
+  },
+  animateRows: true,
+  singleClickEdit: true,
+  defaultColDef: {
+    filter: true,
+    sortable: true,
+    resizable: true
+  },
+  excelStyles: [
+    {
+      id: 'yellowBackground',
+      interior: {
+        color: '#FFFF00',
+        pattern: 'Solid'
+      }
+    }],
+  columnDefs: [
+    {
+      colId: 'name',
+      field: 'firstName',
+      headerName: 'Name',
+      cellRenderer: 'quickFilterHighlight'
+    },
+    {
+      colId: 'name',
+      field: 'firstName',
+      headerName: 'Name',
+      cellRenderer: 'quickFilterHighlight'
+    },
+    {
+      colId: 'gender',
+      field: 'gender',
+      headerName: 'Gender',
+      enableRowGroup: true,
+      menuTabs: ['filterMenuTab', 'generalMenuTab'],
+      cellRenderer: 'quickFilterHighlight'
+    },
+    {
+      colId: 'date',
+      field: 'date',
+      headerName: 'Date of Birth',
+      filter: 'date',
+      valueGetter: (params) => {
+        if (params.data) {
+          const date = new Date(params.data.date);
+          return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+        }
+      },
+      valueFormatter: (params) => {
+        if (params.value) {
+          return this._datePipe.transform(params.value, 'dd-MMM-yyyy');
+        }
+      }
+    },
+    {
+      colId: 'worth',
+      field: 'worth',
+      headerName: 'Net Worth',
+      type: 'numericColumn',
+      filter: 'number',
+      valueFormatter: (params) => {
+        if (params.value) {
+          return this._currencyPipe.transform(params.value, 'USD');
+        }
+      }
+    }
+  ],
+  rowData: SAMPLE_DATA
+};
 
-    <input type="radio" class="btn-check" name="btnradio" id="btnradio4" autocomplete="off" checked>
-    <label class="btn btn-outline-primary" for="btnradio4">Show all</label>
-  </div>
+<p>To highlight the quick search text in the visible columns, set the column cellRenderer to
+     quickFilterHighlight. Having it set on all columns affects performance, so you can assign it only to
+     columns which you expect to yield results in the search.</p>
+ <div style="height: 250px;">
+     <connect-grid [gridOptions]="gridOptionsSearch"></connect-grid>
+ </div>
